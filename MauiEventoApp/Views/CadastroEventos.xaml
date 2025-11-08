@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiEventoApp.Views.CadastroEventos"
+             Title="CadastroEventos"
+             NavigationPage.HasNavigationBar="false"
+             BackgroundColor="{StaticResource Gray900}">
+
+    <ScrollView VerticalScrollBarVisibility="Default">
+        <VerticalStackLayout VerticalOptions="CenterAndExpand"
+                         Padding="10">
+        
+        <Label Text="Cadastro de Eventos"
+               FontFamily="Trajan"
+               FontSize="35"
+               TextColor="{StaticResource White}"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center"/>
+
+        <Frame>
+            <VerticalStackLayout>
+                <Frame>
+                    <VerticalStackLayout>
+                        <Label Text="Informações Gerais"
+                               FontFamily="Bombardier"
+                               HorizontalOptions="Center"
+                               FontSize="20"/>
+                        <HorizontalStackLayout Margin="10"
+                                               HorizontalOptions="Center">
+                            <Label Text="Nome do Evento: "
+                                   FontFamily="Andy"
+                                   VerticalOptions="Center"
+                                   FontSize="20"/>
+                            <Entry Placeholder="Nome do Evento"
+                                   x:Name="name_pck"
+                                   MaxLength="20"
+                                   FontFamily="Bombardier"/>
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout HorizontalOptions="Center">
+                            <Label Text="Data de Início:"
+                                   VerticalOptions="Center"
+                                   FontFamily="Bombardier"
+                                   FontSize="15"
+                                   TextColor="{StaticResource Gray100}"/>
+                            <DatePicker x:Name="dtpck_inicio"
+                                        DateSelected="dtpck_inicio_DateSelected"
+                                        Format="dd/MM/yyyy"/>
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout HorizontalOptions="Center">
+                            <Label Text="Data de Término:"
+                                   VerticalOptions="Center"
+                                   FontFamily="Bombardier"
+                                   FontSize="15"
+                                   TextColor="{StaticResource Gray100}"/>
+                            <DatePicker x:Name="dtpck_termino"
+                                        Format="dd/MM/yyyy"/>
+                        </HorizontalStackLayout>
+                        <Picker x:Name="pck_local"
+                                Title="Local do Evento"
+                                FontFamily="Bombardier"
+                                ItemDisplayBinding="{Binding Descricao}"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame>
+                    <VerticalStackLayout>
+                        <Label Text="Participantes"
+                               FontFamily="Bombardier"
+                               HorizontalOptions="Center"
+                               FontSize="20"/>
+                        <Grid RowDefinitions="Auto"
+                              ColumnDefinitions="2*, *, 2*"
+                              Margin="10">
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="Participantes:"
+                                   FontFamily="Andy"
+                                   VerticalOptions="Center"
+                                   FontSize="20"/>
+                            <Label Grid.Row="0" Grid.Column="1"
+                                   FontFamily="Andy"
+                                   TextColor="{StaticResource Yellow}"
+                                   Text="{Binding Value}"
+                                   BindingContext="{x:Reference stp_part}"
+                                   VerticalOptions="Center"
+                                   FontSize="20"/>
+                            <Stepper Grid.Row="0" Grid.Column="2"
+                                     x:Name="stp_part"
+                                     Minimum="0"
+                                     Maximum="100"
+                                     Increment="1"/>
+                        </Grid>
+                        <HorizontalStackLayout Margin="10">
+                            <Label Text="Custo por Participante: R$"
+                                   FontFamily="Andy"
+                                   VerticalOptions="Center"
+                                   FontSize="20"/>
+                            <Entry Keyboard="Numeric"
+                                   x:Name="cost_pck"
+                                   Placeholder="0,00"
+                                   MaxLength="20"
+                                   FontFamily="Andy"
+                                   FontSize="20"/>
+                        </HorizontalStackLayout>
+                        
+                    </VerticalStackLayout>
+                </Frame>
+                <Button Text="Avançar" Clicked="Button_Clicked" Margin="5" />
+                <Button Text="Sobre" Clicked="Button_Clicked_1" HorizontalOptions="Center" BackgroundColor="Gray"/>
+            </VerticalStackLayout>
+        </Frame>
+    </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
